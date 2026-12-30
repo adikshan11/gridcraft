@@ -1,0 +1,22 @@
+# CI-only check, kept off the pull request: all-targets Clippy for the CLI and MCP crates on
+# a native Windows runner. Dispatched by hand on this branch; never runs on pull requests.
+name: CI Windows clippy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clippy:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95
+        with:
+          components: clippy
+      - name: Clippy all targets (gridcraft-cli, gridcraft-mcp)
+        shell: bash
+        run: cargo clippy -p gridcraft-cli -p gridcraft-mcp --all-targets --locked -- -D warnings
