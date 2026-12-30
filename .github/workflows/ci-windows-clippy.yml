@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.95
+      - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
       - name: Clippy all targets (gridcraft-cli, gridcraft-mcp)
