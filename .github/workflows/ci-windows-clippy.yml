@@ -1,8 +1,10 @@
 # CI-only check, kept off the pull request: all-targets Clippy for the CLI and MCP crates on
-# a native Windows runner. Dispatched by hand on this branch; never runs on pull requests.
+# a native Windows runner. Runs only on pushes to this CI branch; never on pull requests.
 name: CI Windows clippy
 
 on:
+  push:
+    branches: [ci-windows-mcp-roots]
   workflow_dispatch:
 
 permissions:
